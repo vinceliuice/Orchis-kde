@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "vinceliuice@hotmail.com",
+                "Name": "Vince Liuice"
+            }
+        ],
+        "Category": "Plasma Style",
+        "Description": "Orchis light Plasma 6 desktop style",
+        "EnabledByDefault": true,
+        "Id": "Orchis",
+        "License": "GPL-3.0-or-later",
+        "Name": "Orchis",
+        "Version": "6.8",
+        "Website": "https://github.com/vinceliuice/Orchis-kde"
+    },
+    "X-Plasma-API": "5.0"
+}

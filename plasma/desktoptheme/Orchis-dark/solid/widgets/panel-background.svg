@@ -529,7 +529,7 @@
   <rect
      y="-68.210289"
      x="39"
-     height="8"
+     height="5"
      width="4"
      id="thick-hint-top-margin"
      style="fill:#800080;fill-opacity:1;stroke:none;stroke-width:1.1547" />
@@ -537,7 +537,7 @@
      style="fill:#800080;fill-opacity:1;stroke:none;stroke-width:1.1547"
      id="thick-hint-bottom-margin"
      width="4"
-     height="8"
+     height="5"
      x="40"
      y="-32.210289" />
   <rect
@@ -677,4 +677,35 @@
      y="22"
      width="12"
      height="12" />
+  <rect id="north-topleft" x="200" y="10" width="2" height="2" style="fill:#212121;opacity:1" />
+  <rect id="north-top" x="202" y="10" width="12" height="2" style="fill:#212121;opacity:1" />
+  <rect id="north-topright" x="214" y="10" width="2" height="2" style="fill:#212121;opacity:1" />
+  <rect id="north-left" x="200" y="12" width="2" height="12" style="fill:#212121;opacity:1" />
+  <rect id="north-center" x="202" y="12" width="12" height="12" style="fill:#212121;opacity:1" />
+  <rect id="north-right" x="214" y="12" width="2" height="12" style="fill:#212121;opacity:1" />
+  <g id="north-bottomleft">
+    <rect x="200" y="24" width="2" height="2" style="fill:#212121;opacity:1" />
+    <rect x="200" y="25" width="2" height="1" style="fill:#ffffff;opacity:0.08" />
+  </g>
+  <g id="north-bottom">
+    <rect x="202" y="24" width="12" height="2" style="fill:#212121;opacity:1" />
+    <rect x="202" y="25" width="12" height="1" style="fill:#ffffff;opacity:0.08" />
+  </g>
+  <g id="north-bottomright">
+    <rect x="214" y="24" width="2" height="2" style="fill:#212121;opacity:1" />
+    <rect x="214" y="25" width="2" height="1" style="fill:#ffffff;opacity:0.08" />
+  </g>
+  <rect id="north-hint-top-margin" x="206" y="10" width="4" height="3" fill="#ff00ff" />
+  <rect id="north-hint-bottom-margin" x="206" y="23" width="4" height="3" fill="#ff00ff" />
+  <rect id="north-hint-left-margin" x="200" y="16" width="6" height="4" fill="#ff00ff" />
+  <rect id="north-hint-right-margin" x="210" y="16" width="6" height="4" fill="#ff00ff" />
+  <rect id="mask-north-topleft" x="230" y="10" width="2" height="2" fill="#000000" />
+  <rect id="mask-north-top" x="232" y="10" width="12" height="2" fill="#000000" />
+  <rect id="mask-north-topright" x="244" y="10" width="2" height="2" fill="#000000" />
+  <rect id="mask-north-left" x="230" y="12" width="2" height="12" fill="#000000" />
+  <rect id="mask-north-center" x="232" y="12" width="12" height="12" fill="#000000" />
+  <rect id="mask-north-right" x="244" y="12" width="2" height="12" fill="#000000" />
+  <rect id="mask-north-bottomleft" x="230" y="24" width="2" height="2" fill="#000000" />
+  <rect id="mask-north-bottom" x="232" y="24" width="12" height="2" fill="#000000" />
+  <rect id="mask-north-bottomright" x="244" y="24" width="2" height="2" fill="#000000" />
 </svg>

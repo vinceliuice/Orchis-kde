@@ -1,0 +1,17 @@
+[BlurBehindEffect]
+enabled=true
+
+[ContrastEffect]
+enabled=true
+contrast=0.3
+intensity=1.4
+saturation=1.7
+
+[Wallpaper]
+defaultWallpaperTheme=Orchis
+defaultFileSuffix=.jpg
+defaultWidth=1920
+defaultHeight=1280
+
+[AdaptiveTransparency]
+enabled=true
