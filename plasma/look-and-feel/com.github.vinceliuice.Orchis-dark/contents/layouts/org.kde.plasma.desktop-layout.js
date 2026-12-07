@@ -1,177 +1,53 @@
 var plasma = getApiVersion(1);
 
-var layout = {
-    "desktops": [
-        {
-            "applets": [
-                {
-                    "config": {
-                        "/": {
-                            "PreloadWeight": "16"
-                        },
-                        "/ConfigDialog": {
-                            "DialogHeight": "1140",
-                            "DialogWidth": "1520"
-                        },
-                        "/General": {
-                            "showSecondHand": "true"
-                        }
-                    },
-                    "geometry.height": 0,
-                    "geometry.width": 0,
-                    "geometry.x": 0,
-                    "geometry.y": 0,
-                    "plugin": "org.kde.plasma.analogclock",
-                    "title": "Analog Clock"
-                }
-            ],
-            "config": {
-                "/": {
-                    "ItemGeometriesHorizontal": "Applet-49:3072,192,544,512,0;",
-                    "formfactor": "0",
-                    "immutability": "1",
-                    "lastScreen": "0",
-                    "wallpaperplugin": "org.kde.image"
-                },
-                "/ConfigDialog": {
-                    "DialogHeight": "1959",
-                    "DialogWidth": "3840"
-                },
-                "/Configuration": {
-                    "PreloadWeight": "0"
-                },
-                "/General": {
-                    "ToolBoxButtonState": "topcenter",
-                    "ToolBoxButtonX": "1299",
-                    "ToolBoxButtonY": "62"
-                },
-                "/Wallpaper/org.kde.image/General": {
-                    "Image": "/home/vince/.local/share/wallpapers/Orchis/",
-                    "SlidePaths": "/home/vince/.local/share/wallpapers,/usr/share/wallpapers"
-                }
-            },
-            "wallpaperPlugin": "org.kde.image"
-        }
-    ],
-    "panels": [
-        {
-            "alignment": "center",
-            "applets": [
-                {
-                    "config": {
-                        "/": {
-                            "immutability": "1"
-                        },
-                        "/Configuration": {
-                            "PreloadWeight": "100"
-                        },
-                        "/Configuration/ConfigDialog": {
-                            "DialogHeight": "1140",
-                            "DialogWidth": "1520"
-                        },
-                        "/Configuration/General": {
-                            "favoritesPortedToKAstats": "true",
-                            "systemApplications": "systemsettings.desktop,org.kde.kinfocenter.desktop"
-                        },
-                        "/Shortcuts": {
-                            "global": "Alt+F1"
-                        }
-                    },
-                    "plugin": "org.kde.plasma.kickoff"
-                },
-                {
-                    "config": {
-                        "/": {
-                            "immutability": "1"
-                        },
-                        "/Configuration": {
-                            "PreloadWeight": "0"
-                        }
-                    },
-                    "plugin": "org.kde.plasma.appmenu"
-                },
-                {
-                    "config": {
-                        "/": {
-                            "immutability": "1"
-                        },
-                        "/Configuration": {
-                            "PreloadWeight": "0"
-                        }
-                    },
-                    "plugin": "org.kde.plasma.panelspacer"
-                },
-                {
-                    "config": {
-                        "/": {
-                            "immutability": "1"
-                        },
-                        "/Configuration": {
-                            "PreloadWeight": "0"
-                        },
-                        "/Configuration/General": {
-                            "history": "#242424,#212121,#a645b7,#cccfd0"
-                        }
-                    },
-                    "plugin": "org.kde.plasma.colorpicker"
-                },
-                {
-                    "config": {
-                        "/": {
-                            "immutability": "1"
-                        },
-                        "/Configuration": {
-                            "PreloadWeight": "97"
-                        }
-                    },
-                    "plugin": "org.kde.plasma.systemtray"
-                },
-                {
-                    "config": {
-                        "/": {
-                            "immutability": "1"
-                        },
-                        "/Configuration": {
-                            "PreloadWeight": "37"
-                        },
-                        "/Configuration/Appearance": {
-                            "fontFamily": "Cantarell Light",
-                            "showDate": "false",
-                            "use24hFormat": "2"
-                        },
-                        "/Configuration/ConfigDialog": {
-                            "DialogHeight": "1140",
-                            "DialogWidth": "1520"
-                        }
-                    },
-                    "plugin": "org.kde.plasma.digitalclock"
-                }
-            ],
-            "config": {
-                "/": {
-                    "formfactor": "2",
-                    "immutability": "1",
-                    "lastScreen": "0",
-                    "wallpaperplugin": "org.kde.image"
-                },
-                "/ConfigDialog": {
-                    "DialogHeight": "129",
-                    "DialogWidth": "3840"
-                },
-                "/Configuration": {
-                    "PreloadWeight": "0"
-                }
-            },
-            "height": 1.631578947368421,
-            "hiding": "normal",
-            "location": "top",
-            "maximumLength": 101.05263157894737,
-            "minimumLength": 101.05263157894737,
-            "offset": 0
-        }
-    ],
-    "serializationFormatVersion": "1"
+var existingPanels = panels();
+for (var i = 0; i < existingPanels.length; i++) {
+    existingPanels[i].remove();
 }
-;
 
-plasma.loadSerializedLayout(layout);
+var allDesktops = desktops();
+for (var i = 0; i < allDesktops.length; i++) {
+    var d = allDesktops[i];
+    d.wallpaperPlugin = "org.kde.image";
+    d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
+    d.writeConfig("Image", "Orchis");
+}
+
+// Top panel: native full-width status + Global Menu bar
+var topPanel = new Panel;
+topPanel.location = "top";
+topPanel.alignment = "center";
+topPanel.lengthMode = "fill";
+topPanel.floating = false;
+topPanel.hiding = "none";
+topPanel.height = Math.max(30, 2 * Math.round(gridUnit * 1.75 / 2));
+
+var kickoff = topPanel.addWidget("org.kde.plasma.kickoff");
+kickoff.currentConfigGroup = ["Shortcuts"];
+kickoff.writeConfig("global", "Alt+F1");
+
+topPanel.addWidget("org.kde.plasma.appmenu");
+
+var spacer = topPanel.addWidget("org.kde.plasma.panelspacer");
+spacer.currentConfigGroup = ["General"];
+spacer.writeConfig("expanding", true);
+
+topPanel.addWidget("org.kde.plasma.systemtray");
+
+var clock = topPanel.addWidget("org.kde.plasma.digitalclock");
+clock.currentConfigGroup = ["Appearance"];
+clock.writeConfig("showDate", true);
+clock.writeConfig("dateDisplayFormat", "BesideTime");
+
+// Bottom dock: native centered floating Icons-Only Task Manager
+var dock = new Panel;
+dock.location = "bottom";
+dock.alignment = "center";
+dock.lengthMode = "fit";
+dock.floating = true;
+dock.hiding = "dodgewindows";
+dock.height = Math.max(54, 2 * Math.round(gridUnit * 3.1 / 2));
+
+var tasks = dock.addWidget("org.kde.plasma.icontasks");
+tasks.currentConfigGroup = ["General"];
+tasks.writeConfig("fill", false);

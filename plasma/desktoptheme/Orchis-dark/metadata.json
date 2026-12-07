@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "vinceliuice@hotmail.com",
+                "Name": "Vince Liuice"
+            }
+        ],
+        "Category": "Plasma Style",
+        "Description": "Orchis dark Plasma 6 desktop style",
+        "EnabledByDefault": true,
+        "Id": "Orchis-dark",
+        "License": "GPL-3.0-or-later",
+        "Name": "Orchis-dark",
+        "Version": "6.8",
+        "Website": "https://github.com/vinceliuice/Orchis-kde"
+    },
+    "X-Plasma-API": "5.0"
+}
